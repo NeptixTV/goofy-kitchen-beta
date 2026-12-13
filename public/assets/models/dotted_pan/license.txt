@@ -1,0 +1,11 @@
+Model Information:
+* title:	Dotted Pan
+* source:	https://sketchfab.com/3d-models/dotted-pan-4af5b7533cef44e599d00e7063d6de63
+* author:	KoteTheCat (https://sketchfab.com/KoteTheCat)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Dotted Pan" (https://sketchfab.com/3d-models/dotted-pan-4af5b7533cef44e599d00e7063d6de63) by KoteTheCat (https://sketchfab.com/KoteTheCat) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

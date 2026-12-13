@@ -1,0 +1,11 @@
+Model Information:
+* title:	Burnt Toast
+* source:	https://sketchfab.com/3d-models/burnt-toast-aa97fb7b681c4bdab6c5ec92f6927600
+* author:	charlie11459 (https://sketchfab.com/charlie11459)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Burnt Toast" (https://sketchfab.com/3d-models/burnt-toast-aa97fb7b681c4bdab6c5ec92f6927600) by charlie11459 (https://sketchfab.com/charlie11459) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

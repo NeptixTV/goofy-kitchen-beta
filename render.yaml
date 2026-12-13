@@ -1,0 +1,22 @@
+# Render Blueprint: one free web service (game client + API + Socket.IO multiplayer).
+# Accounts are stored in a free Neon Postgres database – paste its connection string as DATABASE_URL
+# when Render asks for it. Without it every restart would wipe all accounts.
+services:
+  - type: web
+    name: goofy-kitchen-beta
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
