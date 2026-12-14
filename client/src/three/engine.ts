@@ -94,7 +94,7 @@ export class Engine {
     if (document.hidden || !this.view) return;
     if (this.fps < 48) { this.slow++; this.fast = 0; } else if (this.fps > 57) { this.fast++; this.slow = 0; } else { this.slow = 0; this.fast = 0; }
     let next = this.autoScale;
-    if (this.slow >= 2 && next > 0.6) { next = Math.max(0.6, next - 0.1); this.slow = 0; }
+    if (this.slow >= 3 && next > 0.7) { next = Math.max(0.7, next - 0.1); this.slow = 0; }
     if (this.fast >= 5 && next < 1) { next = Math.min(1, next + 0.1); this.fast = 0; }
     if (next !== this.autoScale) { this.autoScale = next; this.resize(); }
   }
@@ -126,8 +126,12 @@ export class Engine {
   resize() {
     const w = window.innerWidth, h = window.innerHeight;
     // without a post chain the pixel budget can go higher: phones get a crisp picture
-    const dprMax = this.quality === 'ultra' ? 2 : this.quality === 'high' ? 1.6 : this.quality === 'medium' ? 2 : 1.5;
-    const pr = Math.max(0.75, Math.min(window.devicePixelRatio || 1, dprMax) * this.resScale * this.autoScale);
+    // phones have few CSS pixels but 2–3x dense screens: rendering at 1x looks blurry/pixelated there
+    const phone = Math.min(w, h) < 560;
+    const dprMax = this.quality === 'ultra' ? 2 : this.quality === 'high' ? (phone ? 2 : 1.6) : this.quality === 'medium' ? (phone ? 2.25 : 2) : (phone ? 2 : 1.5);
+    const dpr = window.devicePixelRatio || 1;
+    const floor = phone ? Math.min(dpr, 1.5) : 0.75;
+    const pr = Math.max(floor, Math.min(dpr, dprMax) * this.resScale * this.autoScale);
     this.renderer.setPixelRatio(pr);
     this.renderer.setSize(w, h, false);
     this.composer?.setPixelRatio(pr);

@@ -4,14 +4,13 @@ import { errText, t } from '../../i18n';
 import { api, ApiErr } from '../../net/api';
 import { afterAuth, useStore } from '../../store';
 import { Btn, Icon, Panel, Segmented } from '../common';
+import { LogoArt } from '../LogoArt';
 
 export function Logo({ small }: { small?: boolean }) {
   return (
-    <div className={'logo' + (small ? ' small' : '')} aria-label="Goofy Kitchen">
-      <span className="logo-studio">Goofy Studio präsentiert</span>
-      <span className="logo-goofy">{'Goofy'.split('').map((c, i) => <i key={i} style={{ animationDelay: `${i * 0.08}s` }}>{c}</i>)}</span>
-      <span className="logo-kitchen">Kitchen<em className="logo-beta">BETA</em></span>
-      <span className="logo-steam"><b /><b /><b /></span>
+    <div className={'logo' + (small ? ' small' : '')} aria-label="Goofy Kitchen Beta">
+      {!small && <span className="logo-studio">Goofy Studio präsentiert</span>}
+      <LogoArt />
     </div>
   );
 }

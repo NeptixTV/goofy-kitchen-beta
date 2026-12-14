@@ -156,8 +156,9 @@ function OrderCard({ o, i, compact }: { o: Order; i: number; compact?: boolean }
   const r = RECIPES[rid];
   // phones: a small round ticket with a countdown ring – the guest's bubble shows the details
   if (compact) return (
-    <div className={'order compact' + (frac < 0.25 ? ' urgent' : '')} style={{ animationDelay: `${i * 0.05}s`, background: `conic-gradient(${col} ${frac * 360}deg, #efe6d5 0)` }}>
+    <div className={'order compact' + (frac < 0.25 ? ' urgent' : '')} style={{ animationDelay: `${i * 0.05}s` }}>
       <span className="oc-in"><RecipeImg id={rid} size={40} /></span>
+      <span className="oc-bar"><i style={{ width: `${frac * 100}%`, background: col }} /></span>
       {o.courses && <b className="oc-course">{(o.course ?? 0) + 1}/{o.courses.length}</b>}
     </div>
   );

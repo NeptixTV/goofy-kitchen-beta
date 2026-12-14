@@ -33,7 +33,7 @@ export function mouseCode(button: number): string { return MOUSE_CODES[button] ?
 function defaultQuality(): Quality {
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 1100);
   const cores = navigator.hardwareConcurrency ?? 4;
-  if (mobile) return cores >= 6 ? 'medium' : 'low';
+  if (mobile) return cores >= 4 ? 'medium' : 'low';
   return cores >= 8 ? 'high' : 'medium';
 }
 

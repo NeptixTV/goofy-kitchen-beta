@@ -763,7 +763,8 @@ export class GameView implements View {
   private phoneExt = { left: 5, right: 5, up: 3, down: 3 };
   private measurePhoneView(map: GameMap, tx: number, tz: number) {
     const h = TOP - 0.1;
-    const l = this.groundPoint(1, window.innerHeight * 0.55, h), r = this.groundPoint(window.innerWidth - 1, window.innerHeight * 0.55, h);
+    // the left 72 px hold the order rail on phones: keep the kitchen to the right of it
+    const l = this.groundPoint(72, window.innerHeight * 0.55, h), r = this.groundPoint(window.innerWidth - 1, window.innerHeight * 0.55, h);
     const u = this.groundPoint(window.innerWidth / 2, 1, h), d = this.groundPoint(window.innerWidth / 2, window.innerHeight - 1, h);
     if (!l || !r || !u || !d) return;
     this.phoneExt = { left: tx - l.x, right: r.x - tx, up: tz - u.z, down: d.z - tz };
