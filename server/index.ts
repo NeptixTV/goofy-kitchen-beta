@@ -86,7 +86,7 @@ async function main() {
   // ---------------------------------------------------------- auth
   app.post('/api/auth/guest', h((req, res) => {
     limit(req);
-    const u = users.create({ username: users.uniqueGuestName('Gast'), guest: true });
+    const u = users.create({ username: users.uniqueGuestName('Koch'), guest: true });
     res.json({ token: users.newSession(u), me: meOf(u) });
   }));
 
@@ -97,9 +97,10 @@ async function main() {
     if (typeof password !== 'string' || password.length < 8 || password.length > 128) throw new ApiError(400, 'weak_password');
     if (typeof username !== 'string' || !users.validUsername(username.trim())) throw new ApiError(400, 'bad_username');
     if (users.byEmail(email.trim())) throw new ApiError(409, 'email_taken');
-    if (users.byUsername(username.trim())) throw new ApiError(409, 'username_taken');
-    // a guest session can be upgraded in place so progress is kept
+    // a guest session can be upgraded in place so progress is kept (and may keep its own name)
     const guest = users.fromToken(tokenOf(req));
+    const owner = users.byUsername(username.trim());
+    if (owner && !(guest?.guest && owner.id === guest.id)) throw new ApiError(409, 'username_taken');
     if (guest?.guest) {
       users.upgradeGuest(guest, { email: email.trim(), passHash: hashPassword(password), username: username.trim() });
       return res.json({ token: tokenOf(req), me: meOf(guest), linked: true });

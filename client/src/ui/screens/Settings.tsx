@@ -6,6 +6,7 @@ import { DEFAULT_KEYS, keyLabel, mouseCode, type KeyAction, type Settings } from
 import { back, logout, toast, toastErr, updateSettings, useStore } from '../../store';
 import type { Quality } from '../../three/engine';
 import { Btn, Icon, Panel, Screen, Segmented, Slider, Tabs, Toggle } from '../common';
+import { SaveProgress } from './Auth';
 
 type Tab = 'audio' | 'graphics' | 'controls' | 'touch' | 'camera' | 'language' | 'account';
 const ACTIONS: KeyAction[] = ['up', 'down', 'left', 'right', 'interact', 'action', 'throw', 'drop', 'dash', 'emote', 'pause'];
@@ -125,7 +126,8 @@ export function SettingsBody({ inGame }: { inGame?: boolean }) {
           <Segmented label={t('language')} options={[{ id: 'de', label: 'Deutsch' }, { id: 'en', label: 'English' }]} value={s.lang} onChange={(v) => u({ lang: v })} />
         )}
         {tab === 'account' && me && (<>
-          <p><b>{me.username}</b> {me.email && <span className="muted">· {me.email}</span>} {me.google && <span className="chip">Google</span>} {me.guest && <span className="chip wait">{t('guestBadge')}</span>}</p>
+          <p><b>{me.username}</b> {me.email && <span className="muted">· {me.email}</span>} {me.google && <span className="chip">Google</span>}</p>
+          {me.guest && <SaveProgress />}
           {!me.guest && (
             <form className="pw-form" onSubmit={async (e) => { e.preventDefault(); try { await api.password(oldPw, newPw); toast(t('saved'), 'good'); setOldPw(''); setNewPw(''); } catch (ex) { toastErr(ex); } }}>
               <h3>{t('changePw')}</h3>
@@ -134,7 +136,7 @@ export function SettingsBody({ inGame }: { inGame?: boolean }) {
               <Btn type="submit" small>{t('save')}</Btn>
             </form>
           )}
-          <Btn color="tomato" icon="door" onClick={logout}>{t('logout')}</Btn>
+          {!me.guest && <Btn color="tomato" icon="door" onClick={logout}>{t('logout')}</Btn>}
         </>)}
       </div>
     </div>

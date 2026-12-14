@@ -9,7 +9,7 @@ import { back, go, setMe, store, toast, toastErr, useStore } from '../../store';
 import { Avatar, Btn, Icon, Modal, Panel, Screen, Tabs, Toggle, useChefIcon } from '../common';
 import { StickerModal } from '../StickerModal';
 import type { StickerData } from '../sticker';
-import { AccountForms, GoogleButton, Logo } from './Auth';
+import { Logo, SaveProgress } from './Auth';
 export { titleName };
 
 const ROLES: { id: ChefRole; icon: string }[] = [
@@ -46,7 +46,6 @@ export function PlayerCardView({ p, xp, children }: { p: PublicProfile & { creat
           <span className={'ptag st-' + card.status}><i />{t('status_' + card.status)}</span>
           <span className="ptag"><Icon name={role.icon} size={16} />{t('role_' + role.id)}</span>
           {card.badge && <span className="ptag gold"><Icon name="trophy" size={16} />{achName(card.badge)}</span>}
-          {p.guest && <span className="ptag">{t('guestBadge')}</span>}
         </div>
         <div className="pcard-foot">
           <span><Icon name="store" size={16} />{p.restaurantName}</span>
@@ -251,21 +250,10 @@ function Achievements({ have }: { have: string[] }) {
 }
 
 function AccountTab({ me }: { me: MeProfile }) {
-  const [err, setErr] = useState('');
-  if (me.guest) {
-    return (
-      <div className="link-panel">
-        <h4><Icon name="lock" size={18} /> {t('linkAccount')}</h4>
-        <GoogleButton onError={setErr} />
-        <AccountForms initial="register" linking />
-        {err && <div className="form-err">{err}</div>}
-      </div>
-    );
-  }
+  if (me.guest) return <SaveProgress />;
   return (
     <div className="acc">
       <div className="acc-row"><Icon name="mail" size={20} /><b>{me.email ?? '—'}</b></div>
-      <div className="acc-row"><Icon name="globe" size={20} /><b>Google</b><span className={'chip ' + (me.google ? 'ready' : 'wait')}>{me.google ? t('gLinked') : t('gNotLinked')}</span></div>
       <div className="acc-row"><Icon name="clock" size={20} /><b>{t('memberSince')} {since(me.createdAt)}</b></div>
       <Btn small icon="gear" onClick={() => go('settings')}>{t('settings')}</Btn>
     </div>

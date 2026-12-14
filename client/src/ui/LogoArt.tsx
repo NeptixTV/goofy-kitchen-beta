@@ -53,7 +53,7 @@ function Pan() {
 
 function ChefHat() {
   return (
-    <g transform="translate(150 22) rotate(-18) scale(.82)">
+    <g transform="translate(136 42) rotate(-14) scale(.86)">
       <rect x="-40" y="10" width="80" height="30" rx="8" fill="#fff" stroke={INK} strokeWidth="6" />
       <path d="M-40 18 C-70 14 -66 -34 -34 -28 C-30 -62 14 -64 20 -36 C48 -50 74 -16 40 18 Z" fill="#fff" stroke={INK} strokeWidth="6" strokeLinejoin="round" />
       <path d="M-26 -8 q6 -12 18 -10 M6 -18 q10 -6 18 4" fill="none" stroke="#d9d2c6" strokeWidth="4" strokeLinecap="round" />
@@ -70,7 +70,7 @@ export function LogoArt({ beta = true, className }: { beta?: boolean; className?
     </>
   );
   return (
-    <svg className={'logo-art ' + (className ?? '')} viewBox="0 -34 600 384" role="img" aria-label="Goofy Kitchen Beta">
+    <svg className={'logo-art ' + (className ?? '')} viewBox="0 -46 600 396" role="img" aria-label="Goofy Kitchen Beta">
       <defs>
         <linearGradient id="lgGoofy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe36e" /><stop offset=".55" stopColor="#ffbf2e" /><stop offset="1" stopColor="#f39a17" /></linearGradient>
         <linearGradient id="lgKitchen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fffdf6" /><stop offset="1" stopColor="#f1ddb4" /></linearGradient>

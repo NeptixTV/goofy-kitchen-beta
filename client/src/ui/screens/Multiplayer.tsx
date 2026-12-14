@@ -121,7 +121,7 @@ export function LobbyScreen() {
             {lobby.players.map((p) => (
               <div key={p.id} className={'lp-row' + (p.connected ? '' : ' off')} style={{ '--pc': PLAYER_COLORS[p.slot % 4] } as React.CSSProperties}>
                 <button className="fr-click" onClick={() => p.id === me.id ? go('profile') : store.set({ viewCard: p.id })} title={t('playerCard')}><Avatar skin={p.id === me.id ? me.skin : p.skin} size={44} ring={PLAYER_COLORS[p.slot % 4]} /></button>
-                <div className="lp-name fr-click" onClick={() => p.id === me.id ? go('profile') : store.set({ viewCard: p.id })}><b>{p.name}{p.id === me.id && <em> ({t('you')})</em>}</b><small>{t('level')} {p.level}{p.guest ? ' · ' + t('guestBadge') : ''}</small></div>
+                <div className="lp-name fr-click" onClick={() => p.id === me.id ? go('profile') : store.set({ viewCard: p.id })}><b>{p.name}{p.id === me.id && <em> ({t('you')})</em>}</b><small>{t('level')} {p.level}</small></div>
                 {p.id === lobby.hostId ? <span className="chip host"><Icon name="crown" size={16} />{t('host')}</span>
                   : <span className={'chip ' + (p.ready ? 'ready' : 'wait')}>{p.ready ? t('readyBtn') : t('notReady')}</span>}
                 {isHost && p.id !== me.id && <IconBtn icon="close" className="tiny danger" title={t('kick')} onClick={() => emitAck('lobby:kick', { userId: p.id })} />}

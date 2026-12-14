@@ -13,7 +13,7 @@ export function PlayerCard({ compact }: { compact?: boolean }) {
     <button className={'player-card panel' + (compact ? ' compact' : '')} onClick={() => go('profile')}>
       <Avatar skin={me.skin} size={compact ? 46 : 64} />
       <div className="pc-info">
-        <div className="pc-name">{me.username}{me.guest && <em className="badge">{t('guestBadge')}</em>}</div>
+        <div className="pc-name">{me.username}</div>
         <div className="pc-rest">{me.restaurantName}</div>
         <div className="xpbar"><b>{t('level')} {me.level}</b><span><i style={{ width: `${Math.min(100, (me.xp / need) * 100)}%` }} /></span></div>
       </div>
@@ -73,12 +73,6 @@ export function MenuScreen() {
             </Btn>
           ))}
         </div>
-        {me.guest && (
-          <div className="guest-note panel pop" style={{ animationDelay: '0.6s' }}>
-            <Icon name="info" size={20} /><span>{t('guestNote')}</span>
-            <Btn small color="mint" onClick={() => go('profile')}>{t('register')}</Btn>
-          </div>
-        )}
       </div>
       <button className="mm-credits" onClick={() => go('credits')}>Goofy Studio · {t('credits')}</button>
       <button className="mm-chef-hint" onClick={() => { store.set({ editor: true }); }}><Icon name="brush" size={16} />{t('editChef')}</button>
