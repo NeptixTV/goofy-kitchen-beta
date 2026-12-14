@@ -8,12 +8,13 @@ import fs from 'node:fs';
 import { Server } from 'socket.io';
 import { createStore } from './db';
 import { Rooms } from './rooms';
+import { feedbackRoutes } from './feedback';
 import { ApiError, Users, hashPassword, verifyPassword, type UserDoc } from './users';
 
 const PORT = Number(process.env.PORT ?? 5173);
 const PROD = process.env.NODE_ENV === 'production' || process.argv.includes('--prod');
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID ?? '';
-const VERSION = '1.0.0-beta';
+const VERSION = '1.0.3-beta';
 
 function lanAddress(): string | null {
   for (const list of Object.values(os.networkInterfaces())) {
@@ -33,7 +34,9 @@ async function main() {
   app.disable('x-powered-by');
   // behind the host's proxy (Render etc.) the real client IP is in X-Forwarded-For – needed for rate limits
   if (PROD) app.set('trust proxy', 1);
-  app.use(express.json({ limit: '64kb' }));
+  // bug reports may carry a small screenshot, everything else stays tiny
+  const smallJson = express.json({ limit: '64kb' }), bigJson = express.json({ limit: '400kb' });
+  app.use((req, res, next) => (req.path === '/api/feedback' ? bigJson : smallJson)(req, res, next));
   app.get('/healthz', (_req, res) => { res.json({ ok: true, db: store.kind }); });
 
   // ---------------------------------------------------------- helpers
@@ -232,6 +235,8 @@ async function main() {
   app.get('/api/lobbies', auth, h((_req, res) => res.json(rooms.publicLobbies())));
 
   // ---------------------------------------------------------- errors
+  feedbackRoutes(app, store, auth, h as never);
+
   app.use('/api', (_req, _res, next) => next(new ApiError(404, 'not_found')));
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof ApiError) return res.status(err.status).json({ error: err.code });

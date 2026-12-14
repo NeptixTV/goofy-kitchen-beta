@@ -121,6 +121,7 @@ export function GameScreen() {
               <Btn big color="mint" icon="play" onClick={togglePause}>{t('resume')}</Btn>
               {req?.kind === 'local' && <Btn icon="refresh" onClick={retry}>{t('retry')}</Btn>}
               <Btn icon="gear" onClick={() => setShowSettings(true)}>{t('settings')}</Btn>
+              <Btn icon="bug" onClick={() => store.set({ feedback: { level: req?.level.id } })}>{t('feedbackTitle')}</Btn>
               {confirmQuit ? (
                 <div className="confirm"><p>{t('quitConfirm')}</p><div className="row"><Btn color="tomato" icon="door" onClick={quit}>{t('quit')}</Btn><Btn onClick={() => setConfirmQuit(false)}>{t('cancel')}</Btn></div></div>
               ) : <Btn icon="door" color="paper" onClick={() => setConfirmQuit(true)}>{t('quit')}</Btn>}

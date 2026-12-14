@@ -50,5 +50,6 @@ export const api = {
   unfriend: (userId: string) => req<{ ok: true }>('POST', '/api/friends/remove', { userId }),
   block: (userId: string, unblock = false) => req<{ ok: true }>('POST', '/api/friends/block', { userId, unblock }),
   report: (userId: string, reason: string) => req<{ ok: true }>('POST', '/api/friends/report', { userId, reason }),
+  feedback: (body: { kind: 'bug' | 'idea' | 'unhappy' | 'praise'; text: string; ctx: Record<string, string | number | boolean>; shot?: string }) => req<{ ok: true }>('POST', '/api/feedback', body),
   user: (id: string) => req<PlayerCardInfo>('GET', '/api/users/' + encodeURIComponent(id)),
 };

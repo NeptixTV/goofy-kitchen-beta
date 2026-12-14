@@ -18,5 +18,5 @@ services:
         value: "22"
       - key: DATABASE_URL
         sync: false
-      - key: GOOGLE_CLIENT_ID
+      - key: ADMIN_KEY
         sync: false

@@ -123,6 +123,19 @@ export class Engine {
     this.composer = c;
   }
 
+  /** small JPEG of the current 3D picture (for bug reports); read right after rendering, so no
+   *  preserveDrawingBuffer is needed */
+  snapshot(maxW = 720): string | null {
+    if (!this.view) return null;
+    try {
+      if (this.composer) this.composer.render(0); else this.renderer.render(this.view.scene, this.view.camera);
+      const src = this.renderer.domElement, k = Math.min(1, maxW / src.width);
+      const c = document.createElement('canvas'); c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
+      c.getContext('2d')!.drawImage(src, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.7);
+    } catch { return null; }
+  }
+
   resize() {
     const w = window.innerWidth, h = window.innerHeight;
     // without a post chain the pixel budget can go higher: phones get a crisp picture

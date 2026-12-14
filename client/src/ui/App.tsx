@@ -22,6 +22,7 @@ import { FriendsScreen } from './screens/Friends';
 import { SettingsScreen } from './screens/Settings';
 import { ProfileScreen, CreditsScreen, PlayerCardModal } from './screens/Profile';
 import { GameScreen } from './screens/Game';
+import { FeedbackModal } from './Feedback';
 
 const MENU_MODE: Partial<Record<Screen, 'overview' | 'character' | 'lobby' | 'restaurant'>> = { wardrobe: 'character', lobby: 'lobby', profile: 'character', restaurant: 'restaurant' };
 
@@ -32,6 +33,7 @@ export function App() {
   const lobby = useStore((s) => s.lobby);
   const editor = useStore((s) => s.editor);
   const viewCard = useStore((s) => s.viewCard);
+  const feedback = useStore((s) => s.feedback);
   const gameId = useStore((s) => s.gameId);
   const [boot, setBoot] = useState({ p: 0, tip: Math.floor(Math.random() * LOADING_TIPS.length) });
 
@@ -135,6 +137,8 @@ export function App() {
       <div className={'app s-' + screen + (editor ? ' editing' : '')} key={screen === 'game' ? 'game' + gameId : screen}>{body}</div>
       {editor && me && <EditorModal />}
       {viewCard && me && <PlayerCardModal id={viewCard} />}
+      {feedback && me && <FeedbackModal level={feedback.level} />}
+      <div className="rotate-hint"><div className="rh-phone"><Icon name="phone" size={64} /></div><b>{t('rotateTitle')}</b><span>{t('rotateSub')}</span></div>
       <Invites />
       <Toasts />
       <OfflineBadge />

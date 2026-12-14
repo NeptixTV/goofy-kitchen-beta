@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import pg from 'pg';
 
-export type Collection = 'users' | 'sessions' | 'reports';
+export type Collection = 'users' | 'sessions' | 'reports' | 'feedback';
 
 export interface Store {
   kind: 'postgres' | 'file';
@@ -18,7 +18,7 @@ export interface Store {
 
 class FileStore implements Store {
   kind = 'file' as const;
-  private data: Record<Collection, Record<string, unknown>> = { users: {}, sessions: {}, reports: {} };
+  private data: Record<Collection, Record<string, unknown>> = { users: {}, sessions: {}, reports: {}, feedback: {} };
   private timer: NodeJS.Timeout | null = null;
   constructor(private file: string) {}
   async init() {
@@ -46,7 +46,7 @@ class FileStore implements Store {
 class PgStore implements Store {
   kind = 'postgres' as const;
   private pool: pg.Pool;
-  private cache: Record<Collection, Map<string, unknown>> = { users: new Map(), sessions: new Map(), reports: new Map() };
+  private cache: Record<Collection, Map<string, unknown>> = { users: new Map(), sessions: new Map(), reports: new Map(), feedback: new Map() };
   private dirty = new Map<string, { col: Collection; id: string; del: boolean }>();
   private timer: NodeJS.Timeout | null = null;
   constructor(url: string) {

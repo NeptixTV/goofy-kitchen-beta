@@ -309,7 +309,7 @@ export function CreditsScreen() {
           {CREDITS.map((c) => <li key={c.what}><b>{c.what}</b> — {c.author} · <a href={c.url} target="_blank" rel="noreferrer noopener">Sketchfab</a> · CC BY 4.0</li>)}
         </ul>
         <p className="muted small">Fonts: Fredoka & Nunito (SIL Open Font License) · three.js (MIT) · React (MIT) · Socket.IO (MIT)</p>
-        <p className="muted small">{t('version')} 1.0.0 Beta · © Goofy Studio</p>
+        <p className="muted small">{t('version')} 1.0.3 Beta · © Goofy Studio</p>
       </Panel>
     </Screen>
   );

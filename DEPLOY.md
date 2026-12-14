@@ -24,11 +24,19 @@ Keine Kreditkarte nötig, solange die Gratis-Pläne gewählt werden.
 ## 3. Render (Server + Link)
 1. Auf render.com mit dem GitHub-Konto anmelden und Zugriff auf `goofy-kitchen-beta` erlauben.
 2. **New → Blueprint** → Repository `goofy-kitchen-beta` wählen. Render liest `render.yaml`.
-3. Bei `DATABASE_URL` den Neon-Connection-String einfügen. `GOOGLE_CLIENT_ID` leer lassen.
+3. Bei `DATABASE_URL` den Neon-Connection-String einfügen, bei `ADMIN_KEY` ein eigenes Passwort für die Meldungen-Seite.
 4. **Apply** → nach ein paar Minuten ist das Spiel unter
    `https://goofy-kitchen-beta.onrender.com` erreichbar (oder einem ähnlichen Namen, den Render anzeigt).
 
 Jeder neue `git push` aktualisiert das Spiel automatisch.
+
+## Bug-Meldungen lesen
+Spieler können im Hauptmenü (Käfer-Knopf) und im Pausenmenü Bugs, Ideen und Kritik melden – auf Wunsch mit
+einem Bild vom Spiel. Lesen kannst du sie unter `https://<dein-link>/admin`.
+1. Bei Render unter **Environment** eine Variable `ADMIN_KEY` anlegen: ein langes, eigenes Passwort (mind. 8 Zeichen).
+2. **Save, rebuild, and deploy**.
+3. `/admin` öffnen und den Schlüssel eingeben. Dort: filtern, als erledigt markieren, löschen und mit
+   **„Als Text kopieren“** alle offenen Meldungen auf einmal kopieren (z. B. um sie Claude zu zeigen).
 
 ## Als App auf dem Desktop
 Link in Chrome oder Edge öffnen → im Hauptmenü auf **„Als App installieren“** klicken (oder das

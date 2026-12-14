@@ -1062,3 +1062,32 @@ kbd { display: inline-grid; place-items: center; min-width: 28px; height: 28px; 
 .sp-warn { display: flex; gap: 6px; align-items: flex-start; font-size: 12.5px; color: var(--tomato-d); }
 .auth-panel .btn, .save-progress .btn { white-space: normal; text-align: center; line-height: 1.15; }
 .auth-panel .btn.big { font-size: clamp(17px, 4.6vw, 22px); }
+
+/* ---------- bug report dialog */
+.mm-bug .ico { color: var(--tomato-d); }
+.feedback-modal { width: min(560px, 94vw); }
+.fb-sub { margin: -4px 0 10px; }
+.fb-kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.fb-kind { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; border: var(--b) solid var(--ink); border-radius: 14px; background: #fff; font: 700 13px/1.1 var(--font-h); box-shadow: 0 3px 0 var(--ink); transition: transform .1s; }
+.fb-kind:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.fb-kind.on.k-bug { background: #ff8f7a; } .fb-kind.on.k-idea { background: #ffe07a; } .fb-kind.on.k-unhappy { background: #c7b4ff; } .fb-kind.on.k-praise { background: #8fe3b8; }
+.fb-text { width: 100%; resize: vertical; min-height: 96px; border: var(--b) solid var(--ink); border-radius: 14px; padding: 10px 12px; font: 600 15px/1.35 var(--font); background: #fffdf6; color: var(--ink); user-select: text; -webkit-user-select: text; }
+.fb-shot { display: flex; align-items: center; gap: 10px; margin-top: 10px; font: 700 14px var(--font-h); cursor: pointer; }
+.fb-shot { justify-content: flex-start; } .fb-shot input { flex: 0 0 20px; width: 20px !important; height: 20px; margin: 0; padding: 0; accent-color: var(--mint); }
+.fb-shot img { width: 96px; height: 54px; object-fit: cover; border: 2px solid var(--ink); border-radius: 8px; }
+@media (max-height: 520px) { .fb-text { min-height: 64px; } .fb-kind { flex-direction: row; justify-content: center; padding: 6px 4px; } .fb-sub { display: none; } }
+
+/* ---------- phones are played sideways: portrait shows a "turn your phone" screen */
+.rotate-hint { display: none; }
+@media (orientation: portrait) and (max-width: 600px) {
+  html.phone .rotate-hint { display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 30px; text-align: center;
+    background: radial-gradient(circle at 50% 40%, #ffb27a, #f2603a 60%, #c93a26); color: #fff; pointer-events: auto; }
+  html.phone .rotate-hint b { font: 700 28px/1.1 var(--font-h); text-shadow: 0 3px 0 rgba(58,37,24,.5); }
+  html.phone .rotate-hint span { font-size: 15px; max-width: 300px; opacity: .95; }
+  html.phone .rh-phone { width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--ink); border: var(--b) solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
+  html.phone .rh-phone .ico { animation: turnPhone 2.2s ease-in-out infinite; }
+}
+@keyframes turnPhone { 0%, 25% { transform: rotate(0); } 55%, 85% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+/* dialogs rendered straight under #root must take clicks (the #root > * rule is stronger than .modal-back) */
+#root > .modal-back { pointer-events: auto; }
+@media (orientation: portrait) and (max-width: 600px) { html.phone #root > .rotate-hint { pointer-events: auto; } }

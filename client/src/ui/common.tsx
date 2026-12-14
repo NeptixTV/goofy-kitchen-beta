@@ -25,6 +25,8 @@ const P: Record<string, ReactNode> = {
   starO: <path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z" strokeLinejoin="round" />,
   coin: <><circle cx="12" cy="12" r="8.2" fill="#ffc23d" /><circle cx="12" cy="12" r="5.2" /><path d="M12 9.3v5.4" /></>,
   spoon: <><ellipse cx="12" cy="7.4" rx="3.6" ry="4.4" fill="#ffd86b" /><path d="M12 11.8v8.6" strokeWidth="3" /></>,
+  bug: <><ellipse cx="12" cy="14.5" rx="4.8" ry="5.8" fill="rgba(255,255,255,.18)" /><path d="M9.2 9.2a2.8 2.8 0 015.6 0M12 9v11.2M7.2 12.5H3.5M7.2 16.5H4M16.8 12.5h3.7M16.8 16.5H20M8.3 19.6L6 21.5M15.7 19.6L18 21.5M10 6.8L8.6 4M14 6.8L15.4 4" strokeLinecap="round" /></>,
+  phone: <><rect x="7" y="2.5" width="10" height="19" rx="2.2" /><path d="M10.5 18.5h3" strokeLinecap="round" /></>,
   gear: <><path d={gearPath()} strokeLinejoin="round" /><circle cx="12" cy="12" r="3" /></>,
   hand: <path d="M8.2 12.6V6.4a1.45 1.45 0 012.9 0v4.8M11.1 10.9V4.9a1.45 1.45 0 012.9 0v6.2M14 11.1V6.2a1.45 1.45 0 012.9 0v6M16.9 10.6V9a1.45 1.45 0 012.9 0v5.6c0 3.6-2.7 6.4-6.4 6.4h-1c-2.1 0-3.5-.9-4.8-2.6L4.4 14.6a1.5 1.5 0 012.3-1.9l1.5 1.7" fill="rgba(255,255,255,.18)" />,
   drop: <path d="M12 3.5c3 4 5.8 7.2 5.8 10.6a5.8 5.8 0 01-11.6 0c0-3.4 2.8-6.6 5.8-10.6z" strokeLinejoin="round" />,

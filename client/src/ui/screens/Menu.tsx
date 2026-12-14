@@ -47,6 +47,7 @@ export function MenuScreen() {
         <div className="mm-tr">
           {installable && <button className="mm-install" onClick={() => installApp()} title={t('installApp')}><Icon name="plus" size={20} /><span>{t('installApp')}</span></button>}
           <Coins coins={me.coins} spoons={me.spoons} />
+          <button className="mm-gear mm-bug" onClick={() => store.set({ feedback: {} })} title={t('feedbackTitle')} aria-label={t('feedbackTitle')}><Icon name="bug" size={26} /></button>
           <button className="mm-gear" onClick={() => go('settings')} title={t('settings')} aria-label={t('settings')}><Icon name="gear" size={28} /></button>
         </div>
       </div>

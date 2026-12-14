@@ -18,6 +18,7 @@ export interface AppState {
   prev: Screen[];
   me: MeProfile | null;
   config: Config | null;
+  feedback: { level?: string } | null;
   settings: Settings;
   lobby: LobbyInfo | null;
   chat: ChatMsg[];
@@ -33,7 +34,7 @@ export interface AppState {
 
 const listeners = new Set<() => void>();
 let state: AppState = {
-  screen: 'boot', prev: [], me: null, config: null, settings: loadSettings(), lobby: null, chat: [], toasts: [], invites: [],
+  screen: 'boot', prev: [], me: null, config: null, feedback: null, settings: loadSettings(), lobby: null, chat: [], toasts: [], invites: [],
   online: false, friendPing: 0, editor: false, joinCode: new URLSearchParams(location.search).get('join'), gameId: 0, viewCard: null,
 };
 setLang(state.settings.lang);

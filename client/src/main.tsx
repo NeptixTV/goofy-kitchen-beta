@@ -10,6 +10,8 @@ import { Engine } from './three/engine';
 import { runtime } from './game/flow';
 import { store } from './store';
 import './pwa';
+import { initOrientation } from './orientation';
+initOrientation();
 
 const canvas = document.getElementById('gl') as HTMLCanvasElement;
 const engine = new Engine(canvas);
